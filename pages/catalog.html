@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1118">
+  <title>Gaming &amp; Performance Laptops | VOLTIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/styles.css">
+  <script src="../js/catalog.js" defer></script>
+</head>
+<body class="catalog-page">
+  <div class="util">
+    <div class="wrap">
+      <div class="l">
+        <span>$ USD $</span><span>◎ EN ⌄</span>
+        <span class="hot mono">● 24/7 Hotline: +1 800 892-VOLT</span>
+      </div>
+      <div class="r"><a href="#">Order Tracking</a><a href="#">Store Locator</a><a href="#">Help &amp; Support</a></div>
+    </div>
+  </div>
+
+  <header class="catalog-header">
+    <div class="wrap">
+      <a class="logo" href="../index.html">VOLTIX</a>
+      <a class="cat" href="catalog.html">▦ CATALOG</a>
+      <form class="search" id="catalog-search">
+        <label class="catalog-search-category" for="search-input">All Categories</label>
+        <input id="search-input" type="search" placeholder="Search laptops, brands, specs…" aria-label="Search products">
+        <button type="submit">⌕ Search</button>
+      </form>
+      <div class="catalog-tools">
+        <button class="catalog-tool" id="favorites-filter" type="button" aria-label="Show favorite products" title="Show favorites">♡ <span id="favorite-count">0</span></button>
+        <button class="catalog-tool" id="compare-shortcut" type="button" aria-label="Open product comparison" title="Compare products">⚖ <span id="compare-count">0</span></button>
+        <a class="catalog-cart" href="#products" aria-label="Cart">
+          <span aria-hidden="true">🛒</span><span><small>CART</small><b id="cart-count">0 items</b></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap catalog-main">
+    <div class="catalog-crumbs"><a href="../index.html">⌂ Home</a><span>/</span><a href="#">Computers &amp; Laptops</a><span>/</span><a href="#">Laptops</a><span>/</span><b>Gaming &amp; High-Performance Laptops</b></div>
+    <section class="catalog-heading">
+      <div>
+        <h1>Gaming &amp; High-Performance Laptops <small id="result-count">(6 items)</small></h1>
+        <p>Power through every game, creative project, and big idea.</p>
+      </div>
+      <label class="catalog-sort">Sort:
+        <select id="sort-products" aria-label="Sort products">
+          <option value="popular">Popularity</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Customer Rating</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="catalog-active-filters" id="active-filters" aria-live="polite"></div>
+
+    <div class="catalog-layout">
+      <aside class="catalog-filters" aria-label="Filter products">
+        <div class="filters-heading"><h2>☰ Filters</h2><button id="reset-filters" type="button">Reset</button></div>
+
+        <fieldset class="filter-group">
+          <legend>Availability</legend>
+          <label class="filter-option"><input type="checkbox" name="availability" value="stock"><span>In Stock</span><b>4</b></label>
+          <label class="filter-option"><input type="checkbox" name="availability" value="delivery"><span>Delivery in 1–2 days</span><b>6</b></label>
+          <label class="filter-option"><input type="checkbox" name="availability" value="preorder"><span>Pre-order</span><b>1</b></label>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Price Range ($)</legend>
+          <div class="price-range">
+            <label><span class="visually-hidden">Minimum price</span><input id="price-min" type="number" min="0" value="0"></label>
+            <span>–</span>
+            <label><span class="visually-hidden">Maximum price</span><input id="price-max" type="number" min="0" value="5000"></label>
+            <button id="apply-price" type="button">OK</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Brand</legend>
+          <label class="brand-search"><span aria-hidden="true">⌕</span><input id="brand-search" type="search" placeholder="Search brand…" aria-label="Search brands"></label>
+          <div class="brand-options">
+            <label class="filter-option"><input type="checkbox" name="brand" value="ASUS"><span>ASUS ROG / TUF</span><b>184</b></label>
+            <label class="filter-option"><input type="checkbox" name="brand" value="Lenovo"><span>Lenovo Legion</span><b>142</b></label>
+            <label class="filter-option"><input type="checkbox" name="brand" value="Apple"><span>Apple</span><b>96</b></label>
+            <label class="filter-option"><input type="checkbox" name="brand" value="MSI"><span>MSI</span><b>112</b></label>
+            <label class="filter-option"><input type="checkbox" name="brand" value="Razer"><span>Razer</span><b>48</b></label>
+            <label class="filter-option"><input type="checkbox" name="brand" value="Alienware"><span>Dell Alienware</span><b>63</b></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Processor (CPU)</legend>
+          <label class="filter-option"><input type="checkbox" name="cpu" value="Intel"><span>Intel Core i9 / Ultra 9</span><b>328</b></label>
+          <label class="filter-option"><input type="checkbox" name="cpu" value="AMD"><span>AMD Ryzen 9</span><b>156</b></label>
+        </fieldset>
+      </aside>
+
+      <section class="catalog-results" id="products" aria-label="Products">
+        <div class="catalog-grid" id="product-grid"></div>
+        <div class="catalog-empty" id="empty-state" hidden>
+          <h2>No laptops found</h2><p>Try changing or clearing your filters.</p>
+          <button class="catalog-reset-button" id="empty-reset" type="button">Clear filters</button>
+        </div>
+        <button class="show-more" id="show-more" type="button">⟳ Show more products</button>
+        <nav class="catalog-pagination" aria-label="Product pages">
+          <button type="button" disabled>‹ Prev</button><button class="current" type="button">1</button>
+          <button type="button">2</button><button type="button">3</button><span>…</span>
+          <button type="button">48</button><button type="button">Next ›</button>
+        </nav>
+      </section>
+    </div>
+
+    <section class="catalog-guide">
+      <span class="guide-eyebrow">◫ VOLTIX ENGINEERING BUYER GUIDE</span>
+      <h2>How to Choose the Ultimate Gaming &amp; High-Performance Laptop in 2024</h2>
+      <p>Selecting a flagship mobile workstation or competitive battlestation requires understanding thermal design (TGP envelope), discrete GPU microarchitectures, and high-refresh display technologies. At Voltix, every unit is verified for sustained clock speeds without thermal throttling.</p>
+      <details open><summary>1. TGP Envelopes: Why Wattage Matters More Than the Model Name</summary><p>An RTX 4080 operating at 175W maximum graphics power can substantially outperform an artificially throttled GPU found in razor-thin ultrabooks. Check the power envelope to compare real-world performance.</p></details>
+      <details><summary>2. Mini-LED vs. Fast OLED for High-FPS Competitive Gaming</summary><p>Choose a high refresh rate panel with the contrast and response time that best suits your games and creative workflow.</p></details>
+      <details><summary>3. Warranty &amp; Voltix Zero Dead-Pixel Guarantee</summary><p>Every laptop includes verified quality checks and support options for extra peace of mind.</p></details>
+    </section>
+  </main>
+
+  <section class="catalog-compare-bar" id="compare-bar" hidden aria-live="polite">
+    <div><b id="compare-summary">0 products selected</b><span id="compare-names"></span></div>
+    <div><button id="clear-compare" type="button">Clear</button><button class="compare-open" id="open-compare" type="button">Compare products</button></div>
+  </section>
+  <div class="compare-modal" id="compare-modal" hidden>
+    <div class="compare-dialog" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <div class="compare-modal-heading"><h2 id="compare-title">Product comparison</h2><button id="close-compare" type="button" aria-label="Close comparison">×</button></div>
+      <div class="compare-table-wrap" id="compare-table"></div>
+    </div>
+  </div>
+
+  <div class="sub-bar">
+    <div class="wrap">
+      <div class="ic">✉</div><div><h3>Subscribe for $20 off your first tech order</h3><p>Receive exclusive hardware drops, early access flash deals &amp; firmware digests.</p></div>
+      <form id="subscribe"><input type="email" required placeholder="Enter your business or personal email" aria-label="Email"><button>Claim $20 Off</button></form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg">
+        <div><h4>CUSTOMER SERVICE</h4><ul><li>Help Center &amp; FAQ</li><li>Track Order Status</li><li>Hassle-Free Returns</li><li>Extended Warranty Info</li><li>Global Shipping Policy</li></ul></div>
+        <div><h4>ABOUT VOLTIX</h4><ul><li>About Our Engineering</li><li>Careers &amp; Open Roles</li><li>Press &amp; Media Kit</li><li>Eco Sustainability Goals</li><li>Affiliate Creator Program</li></ul></div>
+        <div><h4>TECH CATEGORIES</h4><ul><li>Custom Laptops &amp; Desktops</li><li>PC Hardware &amp; GPUs</li><li>Next-Gen Smartphones</li><li>VR &amp; Gaming Consoles</li><li>Smart Living &amp; IoT</li></ul></div>
+        <div><h4>PAYMENT &amp; TRUST</h4><div class="ssl">◉ 256-Bit SSL Encrypted</div><p class="note">Verified security standards meeting Tier-1 PCI DSS compliance across all transactions.</p><div class="guarantee">◇ Voltix Hardware Guarantee</div></div>
+        <div><h4>ACCEPTED PAYMENTS</h4><div class="pay"><span>VISA</span><span>MASTERCARD</span><span>PAYPAL</span><span>APPLE PAY</span><span>GOOGLE PAY</span><span>CRYPTO BTC/ETH</span></div></div>
+      </div>
+      <div class="legal"><span>© 2025 Voltix Technologies Inc. All high-performance rights reserved.</span><div><span>Privacy Policy</span><span>Terms of Service</span><span>Security Disclosures</span><span>CA Privacy Notice</span></div></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
