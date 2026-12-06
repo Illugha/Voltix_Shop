@@ -54,7 +54,9 @@
     $('#h-old').textContent = money(s.old);
     $('#h-save').textContent = s.save;
     $('#h-cta').textContent = s.cta;
-    $('#hero').style.setProperty('--h1', s.glow);
+    $('#hero').style.backgroundImage =`linear-gradient(90deg, #080d14 28%, transparent 85%), url("${s.image}")`;
+    $('#hero').style.backgroundPosition = 'center';
+    $('#hero').style.backgroundSize = 'cover';
     $$('#dots button').forEach((b, j) => b.classList.toggle('on', j === i));
   }
 

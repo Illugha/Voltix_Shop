@@ -6,16 +6,16 @@ window.VOLTIX_HOME = {
   SLIDES: [
     { chip: '⚡ CYBER GENESIS RELEASE', eyebrow: 'FLAGSHIP HARDWARE RELEASE', l1: 'NEXT-GEN RTX 4090', l2: '& CORE I9 RIGS',
       desc: 'Unthrottled 4K workstation beasts calibrated for AI generative workloads and 240FPS gaming. Thermal-optimized with cryogenic cooling.',
-      price: 2899, old: 3890, save: 'SAVE 35%', cta: 'Shop Cyber Drop', glow: '#0f5f78' },
+      price: 2899, old: 3890, save: 'SAVE 35%', cta: 'Shop Cyber Drop', glow: '#0f5f78', image: 'images/image1-home-big.jpg' },
     { chip: '⚡ DISPLAY WEEK', eyebrow: 'QD-OLED ULTRAWIDE', l1: 'ALIENWARE AW3423DWF', l2: '175HZ · 0.1MS',
       desc: 'Curved QD-OLED with 0.1ms response for competitive play and colour-critical work.',
-      price: 799.99, old: 899.99, save: 'SAVE 11%', cta: 'Shop Displays', glow: '#2a6a5a' },
+      price: 799.99, old: 899.99, save: 'SAVE 11%', cta: 'Shop Displays', glow: '#2a6a5a', image: 'images/image2-home-big.jpg' },
     { chip: '⚡ STORAGE DROP', eyebrow: 'PCIE 4.0 NVME', l1: 'SAMSUNG 990 PRO', l2: '4TB · 7450 MB/S',
       desc: 'Heatsink-equipped 4TB NVMe for game libraries, scratch disks and AI datasets.',
-      price: 319.99, old: 364.99, save: 'SAVE 12%', cta: 'Shop Storage', glow: '#5a3a8a' },
+      price: 319.99, old: 364.99, save: 'SAVE 12%', cta: 'Shop Storage', glow: '#5a3a8a', image: 'images/image3-home-big.jpg' },
     { chip: '⚡ AUDIO EVENT', eyebrow: 'FLAGSHIP ANC', l1: 'BOSE QUIETCOMFORT', l2: 'ULTRA WIRELESS',
       desc: 'Immersive spatial audio and world-class noise cancelling with free shipping.',
-      price: 349, old: 429, save: 'SAVE 19%', cta: 'Shop Audio', glow: '#7a4a2a' }
+      price: 349, old: 429, save: 'SAVE 19%', cta: 'Shop Audio', glow: '#7a4a2a', image: 'images/image4-home-big.jpg' }
   ],
 
   // [icon, label, badge text, badge style, extra class]  (m = grey, r = red, g = green dot)
