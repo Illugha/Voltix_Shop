@@ -1,7 +1,7 @@
 /* Content and constants. Edit text and prices here, not in main.js. */
 window.VOLTIX_DATA = {
   BASE_PRICE: 2399,      // price with the default options selected
-  START_CART: 1429,      // initial cart total shown in the header
+  START_CART: 0,         // initial cart total shown in the header
   MONTHS: 20,            // used for the "$/mo" estimate
 
   SPECS: [
