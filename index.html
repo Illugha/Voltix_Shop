@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>VOLTIX – ASUS ROG Strix SCAR 16 (2024)</title>
+  <title>Voltix – Premium Tech &amp; Gadgets</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/home.css">
 
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/home-data.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
 
@@ -34,7 +35,7 @@
   <!-- ============ Header ============ -->
   <header>
     <div class="wrap">
-      <a class="logo" href="#">VOLTIX</a>
+      <a class="logo" href="index.html">VOLTIX</a>
       <button class="cat" data-demo="Catalog menu is not built yet">▦ CATALOG ⌄</button>
 
       <div class="search">
@@ -44,10 +45,10 @@
       </div>
 
       <div class="tools">
-        <span class="hide">⚙</span>
-        <span class="hide">⚖</span>
-        <span class="hide">♡</span>
-        <b><small>TOTAL</small><span id="total">$1,429.00</span></b>
+        <span class="ico hide">⚙</span>
+        <span class="ico">⚖<sup class="num" id="cmp-count">2</sup></span>
+        <span class="ico">♡<sup class="num" id="wish-count">4</sup></span>
+        <b><small>TOTAL</small><span id="total">$1,429.00</span><sup class="num" id="cart-count">3</sup></b>
       </div>
     </div>
   </header>
@@ -69,173 +70,79 @@
 
   <main class="wrap">
 
-    <!-- Breadcrumbs -->
-    <div class="crumbs">
-      <span>Home / Laptops &amp; Computers / Gaming Laptops / <b class="current">ASUS ROG Strix SCAR 16 (2024)</b></span>
-      <span class="sku mono">SKU: ROG-16-990 &nbsp; BRAND: <b>ASUS ROG</b></span>
-    </div>
+    <!-- ============ Hero row: departments, banner, side deals ============ -->
+    <section class="h-top">
+      <aside class="card dep">
+        <div class="dep-head"><b>▦ DEPARTMENT INDEX</b><span>500K+ SKUS</span></div>
+        <nav id="dep"></nav>
+        <div class="depot"><div>DIRECT TIER-1 DEPOT<small>Factory Sealed Guarantee</small></div></div>
+      </aside>
 
-    <!-- ============ Product: gallery + info ============ -->
-    <section class="top">
-
-      <!-- Gallery -->
-      <div>
-        <div class="card gal">
-          <div class="stage">
-            <span class="badge">2024 FLAGSHIP RELEASE</span>
-            <span class="save">SAVE $500</span>
-            <div class="ctl">
-              <button id="zoom" aria-label="Zoom">⌕</button>
-            </div>
-            <img id="hero" src="images/hero.jpg" alt="ASUS ROG Strix SCAR 16 on a desk with RGB lighting">
-          </div>
-
-          <div class="thumbs" id="thumbs">
-            <button class="thumb on" data-full="images/hero.jpg">
-              <img src="images/thumb-front.jpg" alt="Front view"><span>FRONT</span>
-            </button>
-            <button class="thumb" data-full="images/thumb-keys.jpg">
-              <img src="images/thumb-keys.jpg" alt="Keyboard deck at an angle"><span>DECK / KEYS</span>
-            </button>
-            <button class="thumb" data-full="images/thumb-lid.jpg">
-              <img src="images/thumb-lid.jpg" alt="Closed lid with slash lighting"><span>SLASH LID</span>
-            </button>
-            <button class="thumb" data-full="images/thumb-ports.jpg">
-              <img src="images/thumb-ports.jpg" alt="I/O ports and exhaust"><span>I/O PORTS</span>
-            </button>
-          </div>
+      <div class="hero" id="hero">
+        <div class="hero-top">
+          <span class="h-chip" id="h-chip"></span>
+          <span class="timer mono">ENDS IN: <b id="timer"></b></span>
         </div>
-
-        <div class="facts">
-          <div class="fact"><small>REFRESH</small><b>240Hz 3ms</b></div>
-          <div class="fact"><small>PANEL PEAK</small><b>1100 Nits HDR</b></div>
-          <div class="fact"><small>COOLING</small><b>Tri-Fan &amp; Metal</b></div>
-          <div class="fact"><small>TOTAL TGP</small><b>175W Boost</b></div>
+        <div>
+          <small class="eyebrow" id="h-eyebrow"></small>
+          <h2><span id="h-l1"></span><br><em id="h-l2"></em></h2>
+          <p id="h-desc"></p>
+          <div class="h-price"><b id="h-price"></b><s id="h-old"></s><span class="pill red" id="h-save"></span></div>
+          <div class="h-cta">
+            <a class="btn pri" id="h-cta" href="product.html"></a>
+            <button class="btn sec" data-demo="Benchmark page is not built yet">Explore Benchmark Specs →</button>
+          </div>
+          <div class="dots" id="dots"></div>
         </div>
       </div>
 
-      <!-- Product info -->
-      <div class="card info">
-        <div class="rate">
-          <span class="star">★★★★★</span>
-          <b>4.9</b>
-          <a href="#">128 reviews</a>
-          <span>• 36 Q&amp;As</span>
-        </div>
-        <div class="stock-row"><span class="stock">● In Stock • Ships Today</span></div>
-
-        <h1>ASUS ROG Strix SCAR 16 (2024) Gaming Laptop – 16" QHD+ 240Hz Nebula HDR, Core i9-14900HX, RTX 4090, 32GB DDR5, 2TB SSD</h1>
-
-        <div class="price">
-          <div class="row">
-            <span class="now" id="price">$2,399.00</span>
-            <span class="was">$2,899.00</span>
-            <span class="tag">SAVE $500.00</span>
+      <div class="h-side">
+        <article class="card side-card">
+          <div class="side-head"><span class="tagc red">◔ DEAL OF THE DAY</span><span style="color:var(--gr)">-30%</span></div>
+          <div class="side-row">
+            <div class="tile" style="--g1:#262b33;--g2:#10141b"></div>
+            <div><small>SONY AUDIO</small><h3>WH-1000XM5 ANC</h3><b>$279.00</b><s>$399.00</s></div>
           </div>
-          <p>Or <b id="mo">$119/mo</b> with 0% APR via Klarna or Affirm</p>
-        </div>
-
-        <!-- Options: data-delta = price change in USD -->
-        <div class="opt">
-          <div class="h"><span>DEDICATED GRAPHICS (GPU)</span><em id="gl">RTX 4090 16GB VRAM (175W)</em></div>
-          <div class="choices c2" data-group="gpu">
-            <button class="ch" data-delta="-400" data-label="RTX 4080 12GB VRAM (175W)">RTX 4080<small>12GB GDDR6X (−$400)</small></button>
-            <button class="ch on" data-delta="0" data-label="RTX 4090 16GB VRAM (175W)">RTX 4090<small>16GB GDDR6X (Selected)</small></button>
+        </article>
+        <article class="card side-card">
+          <div class="side-head"><span class="tagc gr">⚑ FLASH PICK</span><span style="color:var(--cy)">Save $450</span></div>
+          <div class="side-row">
+            <div class="tile" style="--g1:#1b3a5a;--g2:#10141b"></div>
+            <div><small>SAMSUNG ODYSSEY</small><h3>49” OLED G9 240Hz</h3><b>$1,349.99</b><s>$1,799.00</s></div>
           </div>
-        </div>
-
-        <div class="opt">
-          <div class="h"><span>SYSTEM MEMORY (DDR5 5600MHZ)</span><span>Dual-Channel</span></div>
-          <div class="choices c3" data-group="ram">
-            <button class="ch" data-delta="-150">16GB<small>−$150</small></button>
-            <button class="ch on" data-delta="0">32GB<small>Default</small></button>
-            <button class="ch" data-delta="180">64GB<small>+$180</small></button>
-          </div>
-        </div>
-
-        <div class="opt">
-          <div class="h"><span>ULTRA-FAST STORAGE (PCIE 4.0 NVME)</span><span>RAID 0 Ready</span></div>
-          <div class="choices c2" data-group="ssd">
-            <button class="ch" data-delta="-120">1TB M.2 SSD<small>−$120</small></button>
-            <button class="ch on" data-delta="0">2TB NVMe PCIe 4.0<small>Selected</small></button>
-          </div>
-        </div>
-
-        <!-- Purchase -->
-        <div class="buy">
-          <div class="qty">
-            <button id="qty-minus" aria-label="Decrease">−</button>
-            <span id="qty">1</span>
-            <button id="qty-plus" aria-label="Increase">+</button>
-          </div>
-          <button class="add" id="add">Add to Cart</button>
-          <button class="sq" id="fav" aria-label="Wishlist">♡</button>
-          <button class="sq" data-demo="Compare list is not built yet" aria-label="Compare">⚖</button>
-        </div>
-        <button class="one" id="one-click">⚡ Buy Now with 1-Click</button>
-
-        <div class="trust">
-          <div>Free Next-Day Air Delivery</div>
-          <div>3-Yr Voltix Pro Care Eligible</div>
-          <div>30-Day Zero-Fee Return Window</div>
-        </div>
+          <div class="side-foot"><span>● 4 Units Left</span><button id="claim">Claim Unit →</button></div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ Tabs (content rendered from js/data.js) ============ -->
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="panel" id="panel"></div>
-
-    <!-- ============ Frequently bought together ============ -->
-    <section class="card fbt">
-      <div class="hd">
-        <div><small>SYNERGY KIT</small><h2>Frequently Bought Together</h2></div>
-        <span class="save2">Bundle Savings: Save Extra $64.00</span>
-      </div>
-
-      <div class="bund">
-        <div class="it">
-          <span class="main">MAIN ITEM</span>
-          <div class="pic pic--main"></div>
-          <div class="t">ASUS ROG Strix SCAR 16</div>
-          <div class="p p--accent">$2,399.00</div>
-        </div>
-        <span class="plus">+</span>
-        <div class="it">
-          <div class="pic pic--backpack">
-            <img src="images/thumb-backpack.jpg" alt="ROG Ranger BP2701 Backpack">
-          </div>
-          <div class="t">ROG Ranger BP2701 Backpack</div>
-          <div class="p">$119.00<s>$149.00</s></div>
-        </div>
-        <span class="plus">+</span>
-        <div class="it">
-          <div class="pic">
-            <img src="images/thumb-mouse.jpg" alt="ROG Harpe Ace AimLab Mouse">
-          </div>
-          <div class="t">ROG Harpe Ace AimLab Mouse</div>
-          <div class="p">$129.00<s>$149.00</s></div>
-        </div>
-
-        <div class="sum">
-          <div class="lbl">Combined 3-Item Price:</div>
-          <div class="tt">$2,583.00<s>$2,697.00</s></div>
-          <div class="ok">✓ Instant $114 off when purchased together</div>
-          <button class="add" data-add="2583">Add All 3 to Cart</button>
-        </div>
-      </div>
+    <!-- ============ Trust strip ============ -->
+    <section class="h-trust">
+      <div class="card t-item"><i>⛉</i><div><b>Manufacturer Warranty</b><span>Up to 3 years direct factory replacement</span></div></div>
+      <div class="card t-item"><i>⛟</i><div><b>Lightning Express</b><span>Guaranteed next-day priority dispatch</span></div></div>
+      <div class="card t-item"><i>↺</i><div><b>30-Day Easy Returns</b><span>Zero restocking fees on sealed items</span></div></div>
+      <div class="card t-item"><i>☊</i><div><b>24/7 Expert Tech Support</b><span>Live hardware engineers ready to help</span></div></div>
     </section>
 
-    <!-- ============ Alternatives (rendered from js/data.js) ============ -->
-    <section class="alt">
-      <div class="hd">
-        <div><small>SIMILAR HARDWARE</small><h2>Alternative Flagship Battlestations</h2></div>
-        <div class="arr">
-          <button data-demo="All alternatives are already shown" aria-label="Previous">‹</button>
-          <button data-demo="All alternatives are already shown" aria-label="Next">›</button>
+    <!-- ============ Top deals ============ -->
+    <section>
+      <div class="sec-head">
+        <div><small>◉ LIMITED TIME ALLOCATIONS</small><h2>Top Deals &amp; Flash Discounts</h2></div>
+        <div class="sec-tools">
+          <button id="prev" aria-label="Previous">‹</button>
+          <button id="next" aria-label="Next">›</button>
+          <a class="all" href="#" data-demo="Deals page is not built yet">View All 140+ Deals →</a>
         </div>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="track" id="deals"></div>
+    </section>
+
+    <!-- ============ Recommended ============ -->
+    <section>
+      <div class="sec-head">
+        <h2>Recommended For You</h2>
+        <span class="mono">Price Tracker Algorithm ↗</span>
+      </div>
+      <div class="recs" id="recs"></div>
     </section>
   </main>
 
