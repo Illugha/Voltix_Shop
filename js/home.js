@@ -78,9 +78,12 @@
 
   /* ---------- Deals carousel ---------- */
   function initDeals() {
-    $('#deals').innerHTML = D.DEALS.map(([off, tag, name, rating, reviews, price, old, g], i) => `
+    $('#deals').innerHTML += D.DEALS.map(([off, tag, name, rating, reviews, price, old, g, image], i) => `
       <article class="card d-card">
-        <div class="tile" ${tile(g)}><span class="d-off">-${off}%</span><span class="d-tag">${tag}</span></div>
+        <div class="tile" ${tile(g)}>
+          <img src="${image}" alt="${name}" loading="lazy">
+          <span class="d-off">-${off}%</span><span class="d-tag">${tag}</span>
+        </div>
         <div class="d-meta"><span><span class="star">★</span> ${rating} (${reviews})</span><span class="in">● In Stock</span></div>
         <h3>${name}</h3>
         <div class="d-price">${money(price)}<s>${money(old)}</s></div>
@@ -100,9 +103,12 @@
 
   /* ---------- Recommended ---------- */
   function initRecs() {
-    $('#recs').innerHTML = D.RECS.map(([chip, name, specs, price, old, g], i) => `
+    $('#recs').innerHTML = D.RECS.map(([chip, name, specs, price, old, g, image], i) => `
       <article class="card r-card">
-        <div class="tile" ${tile(g)}><span class="r-chip">${chip}</span></div>
+        <div class="tile${image ? ' has-image' : ''}" ${tile(g)}>
+          ${image ? `<img src="${image}" alt="${name}" loading="lazy">` : ''}
+          <span class="r-chip">${chip}</span>
+        </div>
         <div class="specs">${specs.map((s) => `<span>${s}</span>`).join('')}</div>
         <h3>${name}</h3>
         <div class="r-foot">

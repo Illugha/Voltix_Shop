@@ -26,20 +26,20 @@ window.VOLTIX_HOME = {
   ],
   ACTIVE_DEPARTMENT: 2,
 
-  // [off %, tag, name, rating, reviews, price, old, [g1, g2]]
+  // [off %, tag, name, rating, reviews, price, old, [g1, g2], image]
   DEALS: [
-    [9,  'TOP RATED', 'Apple MacBook Pro 16” M3 Max (36GB / 1TB SSD)', 4.9, 128, 3199, 3499, ['#1b2a3e', '#0d1520']],
-    [13, 'HOT',       'ASUS ROG Strix GeForce RTX 4080 Super 16GB OC',  4.8, 94,  1049, 1199, ['#3a1d24', '#14111c']],
-    [10, 'BUNDLE',    'Sony PlayStation 5 Slim Digital + Extra DualSense', 4.9, 310, 449, 499, ['#233044', '#10161f']],
-    [19, 'FREE SHIP', 'Bose QuietComfort Ultra Wireless Headphones',    4.7, 82,  349,  429,  ['#2c2620', '#11151c']],
-    [13, 'QMK/VIA',   'Keychron Q1 Pro Wireless Custom Mechanical',     4.7, 87,  199,  229,  ['#1f2c3a', '#0e141c']]
+    [9,  'TOP RATED', 'Apple MacBook Pro 16” M3 Max (36GB / 1TB SSD)', 4.9, 128, 3199, 3499, ['#1b2a3e', '#0d1520'], 'images/image1-home-deals.jpg'],
+    [13, 'HOT',       'ASUS ROG Strix GeForce RTX 4080 Super 16GB OC',  4.8, 94,  1049, 1199, ['#3a1d24', '#14111c'], 'images/image2-home-deals.jpg'],
+    [10, 'BUNDLE',    'Sony PlayStation 5 Slim Digital + Extra DualSense', 4.9, 310, 449, 499, ['#233044', '#10161f'], 'images/image3-home-deals.jpg'],
+    [19, 'FREE SHIP', 'Bose QuietComfort Ultra Wireless Headphones',    4.7, 82,  349,  429,  ['#2c2620', '#11151c'], 'images/image4-home-deals.jpg'],
+    [13, 'QMK/VIA',   'Keychron Q1 Pro Wireless Custom Mechanical',     4.7, 87,  199,  229,  ['#1f2c3a', '#0e141c'], 'images/image5-home-deals.jpg']
   ],
 
-  // [chip, name, specs, price, old, [g1, g2]]
+  // [chip, name, specs, price, old, [g1, g2], image]
   RECS: [
-    ['90-Day Low', 'Alienware AW3423DWF QD-OLED', ['175Hz', 'QD-OLED', '0.1ms'], 799.99, 899.99, ['#0f4a5a', '#0a1620']],
-    ['Best Seller', 'Corsair Dominator Titanium DDR5 64GB', ['64GB (2x32)', '6800MT/s', 'CL30'], 299.99, 329.99, ['#3a2f4a', '#11141c']],
-    ['Hot Pick', 'Samsung 990 PRO 4TB PCIe 4.0', ['4TB', '7450 MB/s', 'Heatsink'], 319.99, 364.99, ['#1a3550', '#0d131c']],
-    ['Creator Choice', 'Logitech MX Master 3S Wireless', ['8K DPI', 'Quiet Clicks', '70 Days'], 99.99, 109.99, ['#2a3340', '#10151d']]
+    ['90-Day Low', 'Alienware AW3423DWF QD-OLED', ['175Hz', 'QD-OLED', '0.1ms'], 799.99, 899.99, ['#0f4a5a', '#0a1620'], 'images/image1-home-recs.jpg'],
+    ['Best Seller', 'Corsair Dominator Titanium DDR5 64GB', ['64GB (2x32)', '6800MT/s', 'CL30'], 299.99, 329.99, ['#3a2f4a', '#11141c'], 'images/image2-home-recs.jpg'],
+    ['Hot Pick', 'Samsung 990 PRO 4TB PCIe 4.0', ['4TB', '7450 MB/s', 'Heatsink'], 319.99, 364.99, ['#1a3550', '#0d131c'], 'images/image3-home-recs.jpg'],
+    ['Creator Choice', 'Logitech MX Master 3S Wireless', ['8K DPI', 'Quiet Clicks', '70 Days'], 99.99, 109.99, ['#2a3340', '#10151d'], 'images/image4-home-recs.jpg']
   ]
 };
