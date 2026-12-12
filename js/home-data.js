@@ -1,4 +1,4 @@
-/* Home page content. Edit slides, departments and products here. */
+/* Home page content. Edit slides and products here. */
 window.VOLTIX_HOME = {
   COUNTDOWN_SECONDS: 88 * 3600 + 42 * 60 + 13,   // "ENDS IN" timer start
 
@@ -17,14 +17,6 @@ window.VOLTIX_HOME = {
       desc: 'Immersive spatial audio and world-class noise cancelling with free shipping.',
       price: 349, old: 429, save: 'SAVE 19%', cta: 'Shop Audio', glow: '#7a4a2a', image: 'images/image4-home-big.jpg' }
   ],
-
-  // [icon, label, badge text, badge style, extra class]  (m = grey, r = red, g = green dot)
-  DEPARTMENTS: [
-    ['▭', 'Laptops & Desktops'], ['▯', 'Smartphones & Gadgets'], ['▣', 'PC Hardware & GPUs', '●', 'g'],
-    ['✜', 'Gaming & Consoles'], ['▤', 'TV & Smart Home'], ['♪', 'Audio & Hi-Fi'], ['⌚', 'Wearables & Health'],
-    ['☷', 'Networking & Servers'], ['⌘', 'Apple Authorized Hub', 'M3', 'm'], ['✦', 'Promotions & Clearance', '-50%', 'r', 'promo']
-  ],
-  ACTIVE_DEPARTMENT: 2,
 
   // [off %, tag, name, rating, reviews, price, old, [g1, g2], image]
   DEALS: [

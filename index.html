@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,36 +8,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles/styles.css">
   <link rel="stylesheet" href="styles/home.css">
 
   <script src="js/home-data.js" defer></script>
+  <script src="js/store.js" defer></script>
   <script src="js/home.js" defer></script>
 </head>
-<body>
 
-  <!-- ============ Utility bar ============ -->
-  <div class="util">
-    <div class="wrap">
-      <div class="l">
-        <span>$ USD $</span>
-        <span>EN</span>
-        <span class="hot mono">● 24/7 Hotline: +1 800 892-VOLT</span>
-      </div>
-      <div class="r">
-        <a href="#">Order Tracking</a>
-        <a href="#">Store Locator</a>
-        <a href="#">Help &amp; Support</a>
-      </div>
-    </div>
-  </div>
+<body>
 
   <!-- ============ Header ============ -->
   <header>
     <div class="wrap">
       <a class="logo" href="index.html">VOLTIX</a>
-      <button class="cat" data-demo="Catalog menu is not built yet">▦ CATALOG ⌄</button>
+      <a class="cat" href="pages/catalog.html">▦ CATALOG</a>
 
       <div class="search">
         <span>All Categories</span>
@@ -45,39 +34,19 @@
       </div>
 
       <div class="tools">
-        <span class="ico hide">⚙</span>
-        <span class="ico">⚖<sup class="num" id="cmp-count">2</sup></span>
-        <span class="ico">♡<sup class="num" id="wish-count">4</sup></span>
+        <button class="ico ico-btn" id="compare-shortcut" type="button" aria-label="Compare products"
+          title="Compare products">⚖<sup class="num" id="cmp-count">0</sup></button>
+        <a class="ico" href="pages/favorites.html" aria-label="Favorites" title="Favorites">♡<sup class="num"
+            id="wish-count">0</sup></a>
         <b><small>TOTAL</small><span id="total">$1,429.00</span><sup class="num" id="cart-count">3</sup></b>
       </div>
     </div>
   </header>
 
-  <!-- ============ Category navigation ============ -->
-  <nav class="main">
-    <div class="wrap">
-      <a href="#">Laptops &amp; Computers</a>
-      <a href="#">Smartphones &amp; Tablets</a>
-      <a href="#">PC Components &amp; GPUs</a>
-      <a href="#">Gaming &amp; Consoles</a>
-      <a href="#">Audio &amp; Smart Home</a>
-      <a href="#">Wearables</a>
-      <a href="#">Deals &amp; Outlet</a>
-      <a href="#">Best Sellers</a>
-      <a class="sale" href="#">CYBER SALE: UP TO 50% OFF</a>
-    </div>
-  </nav>
-
   <main class="wrap">
 
-    <!-- ============ Hero row: departments, banner, side deals ============ -->
+    <!-- ============ Hero banner ============ -->
     <section class="h-top">
-      <aside class="card dep">
-        <div class="dep-head"><b>▦ DEPARTMENT INDEX</b><span>500K+ SKUS</span></div>
-        <nav id="dep"></nav>
-        <div class="depot"><div>DIRECT TIER-1 DEPOT<small>Factory Sealed Guarantee</small></div></div>
-      </aside>
-
       <div class="hero" id="hero">
         <div class="hero-top">
           <span class="h-chip" id="h-chip"></span>
@@ -95,38 +64,30 @@
           <div class="dots" id="dots"></div>
         </div>
       </div>
-
-      <div class="h-side">
-        <article class="card side-card">
-          <div class="side-head"><span class="tagc red">◔ DEAL OF THE DAY</span><span style="color:var(--gr)">-30%</span></div>
-          <div class="side-row">
-            <div class="tile" style="--g1:#262b33;--g2:#10141b"></div>
-            <div><small>SONY AUDIO</small><h3>WH-1000XM5 ANC</h3><b>$279.00</b><s>$399.00</s></div>
-          </div>
-        </article>
-        <article class="card side-card">
-          <div class="side-head"><span class="tagc gr">⚑ FLASH PICK</span><span style="color:var(--cy)">Save $450</span></div>
-          <div class="side-row">
-            <div class="tile" style="--g1:#1b3a5a;--g2:#10141b"></div>
-            <div><small>SAMSUNG ODYSSEY</small><h3>49” OLED G9 240Hz</h3><b>$1,349.99</b><s>$1,799.00</s></div>
-          </div>
-          <div class="side-foot"><span>● 4 Units Left</span><button id="claim">Claim Unit →</button></div>
-        </article>
-      </div>
     </section>
 
     <!-- ============ Trust strip ============ -->
     <section class="h-trust">
-      <div class="card t-item"><i>⛉</i><div><b>Manufacturer Warranty</b><span>Up to 3 years direct factory replacement</span></div></div>
-      <div class="card t-item"><i>⛟</i><div><b>Lightning Express</b><span>Guaranteed next-day priority dispatch</span></div></div>
-      <div class="card t-item"><i>↺</i><div><b>30-Day Easy Returns</b><span>Zero restocking fees on sealed items</span></div></div>
-      <div class="card t-item"><i>☊</i><div><b>24/7 Expert Tech Support</b><span>Live hardware engineers ready to help</span></div></div>
+      <div class="card t-item"><i>⛉</i>
+        <div><b>Manufacturer Warranty</b><span>Up to 3 years direct factory replacement</span></div>
+      </div>
+      <div class="card t-item"><i>⛟</i>
+        <div><b>Lightning Express</b><span>Guaranteed next-day priority dispatch</span></div>
+      </div>
+      <div class="card t-item"><i>↺</i>
+        <div><b>30-Day Easy Returns</b><span>Zero restocking fees on sealed items</span></div>
+      </div>
+      <div class="card t-item"><i>☊</i>
+        <div><b>24/7 Expert Tech Support</b><span>Live hardware engineers ready to help</span></div>
+      </div>
     </section>
 
     <!-- ============ Top deals ============ -->
     <section>
       <div class="sec-head">
-        <div><small>◉ LIMITED TIME ALLOCATIONS</small><h2>Top Deals &amp; Flash Discounts</h2></div>
+        <div><small>◉ LIMITED TIME ALLOCATIONS</small>
+          <h2>Top Deals &amp; Flash Discounts</h2>
+        </div>
         <div class="sec-tools">
           <button id="prev" aria-label="Previous">‹</button>
           <button id="next" aria-label="Next">›</button>
@@ -223,6 +184,22 @@
     </div>
   </footer>
 
+  <section class="catalog-compare-bar" id="compare-bar" hidden aria-live="polite">
+    <div><b id="compare-summary">0 products selected</b><span id="compare-names"></span></div>
+    <div><button id="clear-compare" type="button">Clear</button><button class="compare-open" id="open-compare"
+        type="button">Compare products</button></div>
+  </section>
+  <div class="compare-modal" id="compare-modal" hidden>
+    <div class="compare-dialog" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <div class="compare-modal-heading">
+        <h2 id="compare-title">Product comparison</h2><button id="close-compare" type="button"
+          aria-label="Close comparison">×</button>
+      </div>
+      <div class="compare-table-wrap" id="compare-table"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
 </body>
+
 </html>
