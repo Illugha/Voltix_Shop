@@ -3,13 +3,14 @@
   'use strict';
 
   const D = window.VOLTIX_HOME;
-  const $  = (s, r = document) => r.querySelector(s);
+  const S = window.VOLTIX_STORE;
+  const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const pad = (n) => String(n).padStart(2, '0');
   const tile = (g) => `style="--g1:${g[0]};--g2:${g[1]}"`;
 
-  const state = { cart: 1429, cartCount: 3, wish: 4, cmp: 2, slide: 0 };
+  const state = { cart: 0, cartCount: 0, slide: 0 };
 
   /* ---------- Toast + header ---------- */
   let toastTimer;
@@ -21,24 +22,66 @@
   function renderHeader() {
     $('#total').textContent = money(state.cart);
     $('#cart-count').textContent = state.cartCount;
-    $('#wish-count').textContent = state.wish;
-    $('#cmp-count').textContent = state.cmp;
+    $('#wish-count').textContent = S.getFavorites().length;
+    $('#cmp-count').textContent = S.getComparison().length;
   }
-  function addToCart(price, msg = 'Added to cart') {
-    state.cart += price; state.cartCount += 1; renderHeader(); toast(msg);
-  }
-
-  /* ---------- Departments ---------- */
-  function initDepartments() {
-    $('#dep').innerHTML = D.DEPARTMENTS.map(([icon, label, badge, kind, cls], i) => `
-      <a href="#" class="${cls || ''}${i === D.ACTIVE_DEPARTMENT ? ' on' : ''}"><i>${icon}</i>${label}
-        <em class="${kind || ''}">${badge || '›'}</em></a>`).join('');
-    $('#dep').addEventListener('click', (e) => {
-      const a = e.target.closest('a');
-      if (!a) return;
-      e.preventDefault();
-      $$('#dep a').forEach((x) => x.classList.toggle('on', x === a));
+  function syncFavoriteButtons() {
+    const favs = new Set(S.getFavorites());
+    $$('[data-fav]').forEach((btn) => {
+      const on = favs.has(btn.dataset.fav);
+      btn.classList.toggle('is-fav', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '♥' : '♡';
+      btn.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites');
     });
+  }
+  function getComparedProducts() {
+    const byId = new Map(S.getAllProducts().map((p) => [p.id, p]));
+    return S.getComparison().map((id) => byId.get(id)).filter(Boolean);
+  }
+  function syncCompareUI() {
+    const cmpIds = new Set(S.getComparison());
+    $$('[data-cmp]').forEach((btn) => {
+      const on = cmpIds.has(btn.dataset.cmp);
+      btn.classList.toggle('is-cmp', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Remove from comparison' : 'Add to comparison');
+    });
+    const selected = getComparedProducts();
+    const bar = $('#compare-bar');
+    bar.hidden = selected.length === 0;
+    $('#compare-summary').textContent = `${selected.length} ${selected.length === 1 ? 'product' : 'products'} selected`;
+    $('#compare-names').textContent = selected.map((p) => p.name.split(' ').slice(0, 3).join(' ')).join(' · ');
+  }
+  function openCompareModal() {
+    const selected = getComparedProducts();
+    if (selected.length < 2) {
+      toast('Select at least two products to compare.');
+      return;
+    }
+    $('#compare-table').innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Specifications</th>
+            ${selected.map((p) => `<th><img src="${S.resolveImage(p.image)}" alt=""><span>${p.name}</span></th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Price</th>${selected.map((p) => `<td>${money(p.price)}</td>`).join('')}</tr>
+          <tr><th>Brand</th>${selected.map((p) => `<td>${p.brandLabel || p.brand}</td>`).join('')}</tr>
+          <tr><th>Highlight</th>${selected.map((p) => `<td>${p.badge || p.gpu || '—'}</td>`).join('')}</tr>
+          <tr><th>Specs</th>${selected.map((p) => `<td>${Array.isArray(p.specs) ? p.specs.join(' · ') : (p.cpu && p.cpu !== '—' ? `${p.cpu} · ${p.gpu}` : p.gpu || '—')}</td>`).join('')}</tr>
+          <tr><th>Rating</th>${selected.map((p) => `<td>★ ${p.rating} (${p.reviews} reviews)</td>`).join('')}</tr>
+        </tbody>
+      </table>`;
+    $('#compare-modal').hidden = false;
+    $('#close-compare').focus();
+  }
+  function addToCart(price, id, msg = 'Added to cart') {
+    state.cart += price; state.cartCount += 1;
+    if (id) S.addToCart(id, 1);
+    renderHeader(); toast(msg);
   }
 
   /* ---------- Hero slider + countdown ---------- */
@@ -54,7 +97,7 @@
     $('#h-old').textContent = money(s.old);
     $('#h-save').textContent = s.save;
     $('#h-cta').textContent = s.cta;
-    $('#hero').style.backgroundImage =`linear-gradient(90deg, #080d14 28%, transparent 85%), url("${s.image}")`;
+    $('#hero').style.backgroundImage = `linear-gradient(90deg, #080d14 28%, transparent 85%), url("${s.image}")`;
     $('#hero').style.backgroundPosition = 'center';
     $('#hero').style.backgroundSize = 'cover';
     $$('#dots button').forEach((b, j) => b.classList.toggle('on', j === i));
@@ -78,7 +121,13 @@
 
   /* ---------- Deals carousel ---------- */
   function initDeals() {
-    $('#deals').innerHTML += D.DEALS.map(([off, tag, name, rating, reviews, price, old, g, image], i) => `
+    const favs = new Set(S.getFavorites());
+    const cmps = new Set(S.getComparison());
+    $('#deals').innerHTML += D.DEALS.map(([off, tag, name, rating, reviews, price, old, g, image], i) => {
+      const id = `deal-${S.slug(name)}`;
+      const isFav = favs.has(id);
+      const isCmp = cmps.has(id);
+      return `
       <article class="card d-card">
         <div class="tile" ${tile(g)}>
           <img src="${image}" alt="${name}" loading="lazy">
@@ -87,12 +136,36 @@
         <div class="d-meta"><span><span class="star">★</span> ${rating} (${reviews})</span><span class="in">● In Stock</span></div>
         <h3>${name}</h3>
         <div class="d-price">${money(price)}<s>${money(old)}</s></div>
-        <button class="d-add" data-i="${i}">🛍︎ Add to Cart</button>
-      </article>`).join('');
+        <div class="d-actions">
+          <button class="d-add" data-i="${i}" type="button">🛍︎ Add to Cart</button>
+          <button class="cmp-btn${isCmp ? ' is-cmp' : ''}" data-cmp="${id}" type="button" aria-pressed="${isCmp}" aria-label="${isCmp ? 'Remove from comparison' : 'Add to comparison'}" title="Compare">⚖</button>
+          <button class="fav-btn${isFav ? ' is-fav' : ''}" data-fav="${id}" type="button" aria-pressed="${isFav}" aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">${isFav ? '♥' : '♡'}</button>
+        </div>
+      </article>`;
+    }).join('');
 
     $('#deals').addEventListener('click', (e) => {
+      const cmpBtn = e.target.closest('[data-cmp]');
+      if (cmpBtn) {
+        const { added } = S.toggleComparison(cmpBtn.dataset.cmp);
+        syncCompareUI();
+        renderHeader();
+        toast(added ? 'Added to comparison' : 'Removed from comparison');
+        return;
+      }
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        const { added } = S.toggleFavorite(favBtn.dataset.fav);
+        syncFavoriteButtons();
+        renderHeader();
+        toast(added ? 'Added to favorites' : 'Removed from favorites');
+        return;
+      }
       const b = e.target.closest('.d-add');
-      if (b) addToCart(D.DEALS[b.dataset.i][5]);
+      if (b) {
+        const deal = D.DEALS[b.dataset.i];
+        addToCart(deal[5], `deal-${S.slug(deal[2])}`);
+      }
     });
 
     const track = $('#deals');
@@ -103,7 +176,13 @@
 
   /* ---------- Recommended ---------- */
   function initRecs() {
-    $('#recs').innerHTML = D.RECS.map(([chip, name, specs, price, old, g, image], i) => `
+    const favs = new Set(S.getFavorites());
+    const cmps = new Set(S.getComparison());
+    $('#recs').innerHTML = D.RECS.map(([chip, name, specs, price, old, g, image], i) => {
+      const id = `rec-${S.slug(name)}`;
+      const isFav = favs.has(id);
+      const isCmp = cmps.has(id);
+      return `
       <article class="card r-card">
         <div class="tile${image ? ' has-image' : ''}" ${tile(g)}>
           ${image ? `<img src="${image}" alt="${name}" loading="lazy">` : ''}
@@ -113,26 +192,75 @@
         <h3>${name}</h3>
         <div class="r-foot">
           <div class="d-price">${money(price)}<s>${money(old)}</s></div>
-          <button data-i="${i}" aria-label="Add to cart">🛒︎</button>
+          <div class="r-actions">
+            <button class="cmp-btn${isCmp ? ' is-cmp' : ''}" data-cmp="${id}" type="button" aria-pressed="${isCmp}" aria-label="${isCmp ? 'Remove from comparison' : 'Add to comparison'}" title="Compare">⚖</button>
+            <button class="fav-btn${isFav ? ' is-fav' : ''}" data-fav="${id}" type="button" aria-pressed="${isFav}" aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">${isFav ? '♥' : '♡'}</button>
+            <button class="r-cart" data-i="${i}" type="button" aria-label="Add to cart">🛒︎</button>
+          </div>
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
     $('#recs').addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (b) addToCart(D.RECS[b.dataset.i][3]);
+      const cmpBtn = e.target.closest('[data-cmp]');
+      if (cmpBtn) {
+        const { added } = S.toggleComparison(cmpBtn.dataset.cmp);
+        syncCompareUI();
+        renderHeader();
+        toast(added ? 'Added to comparison' : 'Removed from comparison');
+        return;
+      }
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        const { added } = S.toggleFavorite(favBtn.dataset.fav);
+        syncFavoriteButtons();
+        renderHeader();
+        toast(added ? 'Added to favorites' : 'Removed from favorites');
+        return;
+      }
+      const b = e.target.closest('.r-cart');
+      if (b) {
+        const rec = D.RECS[b.dataset.i];
+        addToCart(rec[3], `rec-${S.slug(rec[1])}`);
+      }
     });
   }
 
   /* ---------- Small stuff ---------- */
+  function initCompare() {
+    $('#compare-shortcut').addEventListener('click', openCompareModal);
+    $('#open-compare').addEventListener('click', openCompareModal);
+    $('#clear-compare').addEventListener('click', () => {
+      S.clearComparison();
+      syncCompareUI();
+      renderHeader();
+      toast('Comparison cleared');
+    });
+    $('#close-compare').addEventListener('click', () => { $('#compare-modal').hidden = true; });
+    $('#compare-modal').addEventListener('click', (e) => {
+      if (e.target === $('#compare-modal')) $('#compare-modal').hidden = true;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') $('#compare-modal').hidden = true;
+    });
+  }
+
   function initMisc() {
     $$('[data-demo]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); toast(el.dataset.demo); }));
-    $('#claim').onclick = () => addToCart(1349.99, 'Unit claimed and added to cart');
     $('#subscribe').onsubmit = (e) => { e.preventDefault(); toast('Check your inbox for the $20 code'); e.target.reset(); };
   }
 
-  initDepartments();
+  window.addEventListener('storage', (event) => {
+    if (!Object.values(S.KEYS).includes(event.key)) return;
+    syncFavoriteButtons();
+    syncCompareUI();
+    renderHeader();
+  });
+
   initHero();
   initDeals();
   initRecs();
+  initCompare();
   initMisc();
+  syncCompareUI();
   renderHeader();
 })();
