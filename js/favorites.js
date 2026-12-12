@@ -76,7 +76,7 @@
         <tr><th>Brand</th>${selected.map((p) => `<td>${p.brandLabel || p.brand}</td>`).join('')}</tr>
         <tr><th>Graphics / Tag</th>${selected.map((p) => `<td>${p.gpu || '—'}</td>`).join('')}</tr>
         <tr><th>Specs / CPU</th>${selected.map((p) => `<td>${p.cpu || '—'}</td>`).join('')}</tr>
-        <tr><th>Rating</th>${selected.map((p) => `<td>★ ${p.rating} (${p.reviews} reviews)</td>`).join('')}</tr>
+        <tr><th>Rating</th>${selected.map((p) => `<td>★ ${p.rating}</td>`).join('')}</tr>
       </tbody></table>`;
     $('#compare-modal').hidden = false;
     $('#close-compare').focus();
@@ -94,7 +94,7 @@
       const hasDiscount = product.oldPrice && product.oldPrice > product.price;
       const discountPct = hasDiscount ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
       const imgSrc = S.resolveImage(product.image);
-      const itemLink = product.source === 'catalog' ? 'catalog.html' : '../index.html';
+      const itemLink = S.getProductUrl(product.id);
       const inCompare = comparisonSet.has(product.id);
       return `
         <article class="catalog-product">
@@ -112,14 +112,14 @@
           <span class="product-sku">SKU: ${product.sku}</span>
           <p class="product-brand">${product.brandLabel || product.brand}</p>
           <h2><a href="${itemLink}">${product.name}</a></h2>
-          <div class="product-rating"><span class="star">★</span> ${product.rating} <small>(${product.reviews} reviews)</small></div>
-          <p class="product-stock${product.stock ? '' : ' preorder'}"><span>●</span> ${product.tag}</p>
+          <div class="product-rating"><span class="star">★</span> ${product.rating}</div>
+          <p class="product-stock${product.stock ? '' : ' preorder'}">${product.tag}</p>
           <div class="product-price">
             <b>${money(product.price)}</b>
             ${hasDiscount ? `<del>${money(product.oldPrice)}</del><span>-${money(product.oldPrice - product.price)}</span>` : ''}
           </div>
           <p class="product-monthly">or ${money(Math.round(product.price / 20))}/mo for 20 mos</p>
-          <button class="product-add" data-action="cart" data-id="${product.id}" type="button">🛒 Add to Cart</button>
+          <button class="product-add" data-action="cart" data-id="${product.id}" type="button">Add to Cart</button>
         </article>`;
     }).join('');
 

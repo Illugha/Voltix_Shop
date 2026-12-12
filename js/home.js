@@ -10,7 +10,7 @@
   const pad = (n) => String(n).padStart(2, '0');
   const tile = (g) => `style="--g1:${g[0]};--g2:${g[1]}"`;
 
-  const state = { cart: 0, cartCount: 0, slide: 0 };
+  const state = { slide: 0 };
 
   /* ---------- Toast + header ---------- */
   let toastTimer;
@@ -20,8 +20,8 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
   function renderHeader() {
-    $('#total').textContent = money(state.cart);
-    $('#cart-count').textContent = state.cartCount;
+    $('#total').textContent = money(S.getCartTotal());
+    $('#cart-count').textContent = S.getCartCount();
     $('#wish-count').textContent = S.getFavorites().length;
     $('#cmp-count').textContent = S.getComparison().length;
   }
@@ -72,15 +72,14 @@
           <tr><th>Brand</th>${selected.map((p) => `<td>${p.brandLabel || p.brand}</td>`).join('')}</tr>
           <tr><th>Highlight</th>${selected.map((p) => `<td>${p.badge || p.gpu || '—'}</td>`).join('')}</tr>
           <tr><th>Specs</th>${selected.map((p) => `<td>${Array.isArray(p.specs) ? p.specs.join(' · ') : (p.cpu && p.cpu !== '—' ? `${p.cpu} · ${p.gpu}` : p.gpu || '—')}</td>`).join('')}</tr>
-          <tr><th>Rating</th>${selected.map((p) => `<td>★ ${p.rating} (${p.reviews} reviews)</td>`).join('')}</tr>
+          <tr><th>Rating</th>${selected.map((p) => `<td>★ ${p.rating}</td>`).join('')}</tr>
         </tbody>
       </table>`;
     $('#compare-modal').hidden = false;
     $('#close-compare').focus();
   }
   function addToCart(price, id, msg = 'Added to cart') {
-    state.cart += price; state.cartCount += 1;
-    if (id) S.addToCart(id, 1);
+    if (id) S.addToCart(id, 1, price);
     renderHeader(); toast(msg);
   }
 
@@ -97,6 +96,7 @@
     $('#h-old').textContent = money(s.old);
     $('#h-save').textContent = s.save;
     $('#h-cta').textContent = s.cta;
+    $('#h-cta').href = s.productId ? S.getProductUrl(s.productId) : 'pages/catalog.html';
     $('#hero').style.backgroundImage = `linear-gradient(90deg, #080d14 28%, transparent 85%), url("${s.image}")`;
     $('#hero').style.backgroundPosition = 'center';
     $('#hero').style.backgroundSize = 'cover';
@@ -125,19 +125,20 @@
     const cmps = new Set(S.getComparison());
     $('#deals').innerHTML += D.DEALS.map(([off, tag, name, rating, reviews, price, old, g, image], i) => {
       const id = `deal-${S.slug(name)}`;
+      const href = S.getProductUrl(id);
       const isFav = favs.has(id);
       const isCmp = cmps.has(id);
       return `
       <article class="card d-card">
-        <div class="tile" ${tile(g)}>
+        <a class="tile" href="${href}" ${tile(g)} aria-label="View ${name}">
           <img src="${image}" alt="${name}" loading="lazy">
           <span class="d-off">-${off}%</span><span class="d-tag">${tag}</span>
-        </div>
-        <div class="d-meta"><span><span class="star">★</span> ${rating} (${reviews})</span><span class="in">● In Stock</span></div>
-        <h3>${name}</h3>
+        </a>
+        <div class="d-meta"><span><span class="star">★</span> ${rating}</span><span class="in">In Stock</span></div>
+        <h3><a href="${href}">${name}</a></h3>
         <div class="d-price">${money(price)}<s>${money(old)}</s></div>
         <div class="d-actions">
-          <button class="d-add" data-i="${i}" type="button">🛍︎ Add to Cart</button>
+          <button class="d-add" data-i="${i}" type="button">Add to Cart</button>
           <button class="cmp-btn${isCmp ? ' is-cmp' : ''}" data-cmp="${id}" type="button" aria-pressed="${isCmp}" aria-label="${isCmp ? 'Remove from comparison' : 'Add to comparison'}" title="Compare">⚖</button>
           <button class="fav-btn${isFav ? ' is-fav' : ''}" data-fav="${id}" type="button" aria-pressed="${isFav}" aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">${isFav ? '♥' : '♡'}</button>
         </div>
@@ -180,16 +181,17 @@
     const cmps = new Set(S.getComparison());
     $('#recs').innerHTML = D.RECS.map(([chip, name, specs, price, old, g, image], i) => {
       const id = `rec-${S.slug(name)}`;
+      const href = S.getProductUrl(id);
       const isFav = favs.has(id);
       const isCmp = cmps.has(id);
       return `
       <article class="card r-card">
-        <div class="tile${image ? ' has-image' : ''}" ${tile(g)}>
+        <a class="tile${image ? ' has-image' : ''}" href="${href}" ${tile(g)} aria-label="View ${name}">
           ${image ? `<img src="${image}" alt="${name}" loading="lazy">` : ''}
           <span class="r-chip">${chip}</span>
-        </div>
+        </a>
         <div class="specs">${specs.map((s) => `<span>${s}</span>`).join('')}</div>
-        <h3>${name}</h3>
+        <h3><a href="${href}">${name}</a></h3>
         <div class="r-foot">
           <div class="d-price">${money(price)}<s>${money(old)}</s></div>
           <div class="r-actions">

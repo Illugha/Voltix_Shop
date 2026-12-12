@@ -84,10 +84,16 @@
 }
 
 .tile {
+  display: block;
   position: relative;
   border-radius: 6px;
   overflow: hidden;
   background: linear-gradient(135deg, var(--g1), var(--g2));
+}
+
+.d-card h3 a:hover,
+.r-card h3 a:hover {
+  color: var(--cy);
 }
 
 .tile::before {

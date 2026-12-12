@@ -401,6 +401,23 @@ nav.main .wrap {
   font-size: 11px;
 }
 
+.stock.preorder {
+  border-color: #7a5c22;
+  background: #2b200d;
+  color: #f0bf6b;
+}
+
+.crumbs a:hover,
+.pc h3 a:hover {
+  color: var(--cy);
+}
+
+.sq.is-cmp {
+  color: var(--cy);
+  border-color: var(--cy);
+  background: #0d2430;
+}
+
 .info h1 {
   font-size: 21px;
   line-height: 1.3;
