@@ -134,6 +134,9 @@
     return isInPagesDir() ? `../${src}` : src;
   };
 
+  const getProductUrl = (id) =>
+    `${isInPagesDir() ? '' : 'pages/'}product_info.html?id=${encodeURIComponent(id)}`;
+
   function getHomeProducts() {
     const home = window.VOLTIX_HOME;
     if (!home) return [];
@@ -261,11 +264,14 @@
     return writeArray(KEYS.cart, items);
   }
 
-  function addToCart(id, qty = 1) {
+  function addToCart(id, qty = 1, price) {
     const cart = getCart();
-    const existing = cart.find((item) => item.id === id);
+    const hasCustomPrice = Number.isFinite(price);
+    const existing = cart.find((item) =>
+      item.id === id && (!hasCustomPrice ? item.price == null : item.price === price)
+    );
     if (existing) existing.quantity += qty;
-    else cart.push({ id, quantity: qty });
+    else cart.push(hasCustomPrice ? { id, quantity: qty, price } : { id, quantity: qty });
     setCart(cart);
     return cart;
   }
@@ -274,11 +280,21 @@
     return cart.reduce((sum, item) => sum + item.quantity, 0);
   }
 
+  function getCartTotal(cart = getCart()) {
+    const byId = new Map(getAllProducts().map((p) => [p.id, p]));
+    return cart.reduce((sum, item) => {
+      const product = byId.get(item.id);
+      const unit = Number.isFinite(item.price) ? item.price : (product ? product.price : 0);
+      return sum + unit * item.quantity;
+    }, 0);
+  }
+
   window.VOLTIX_STORE = {
     KEYS,
     CATALOG_PRODUCTS,
     slug,
     resolveImage,
+    getProductUrl,
     getAllProducts,
     getFavorites,
     setFavorites,
@@ -291,7 +307,8 @@
     getCart,
     setCart,
     addToCart,
-    getCartCount
+    getCartCount,
+    getCartTotal
   };
 })();
 

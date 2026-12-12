@@ -25,7 +25,7 @@
   <header>
     <div class="wrap">
       <a class="logo" href="index.html">VOLTIX</a>
-      <a class="cat" href="pages/catalog.html">▦ CATALOG</a>
+      <a class="cat" href="pages/catalog.html">CATALOG</a>
 
       <div class="search">
         <span>All Categories</span>
@@ -58,7 +58,7 @@
           <p id="h-desc"></p>
           <div class="h-price"><b id="h-price"></b><s id="h-old"></s><span class="pill red" id="h-save"></span></div>
           <div class="h-cta">
-            <a class="btn pri" id="h-cta" href="product.html"></a>
+            <a class="btn pri" id="h-cta" href="pages/product_info.html?id=asus-scar-16"></a>
             <button class="btn sec" data-demo="Benchmark page is not built yet">Explore Benchmark Specs →</button>
           </div>
           <div class="dots" id="dots"></div>
@@ -85,7 +85,7 @@
     <!-- ============ Top deals ============ -->
     <section>
       <div class="sec-head">
-        <div><small>◉ LIMITED TIME ALLOCATIONS</small>
+        <div><small>LIMITED TIME ALLOCATIONS</small>
           <h2>Top Deals &amp; Flash Discounts</h2>
         </div>
         <div class="sec-tools">
@@ -106,21 +106,6 @@
       <div class="recs" id="recs"></div>
     </section>
   </main>
-
-  <!-- ============ Newsletter ============ -->
-  <div class="sub-bar">
-    <div class="wrap">
-      <div class="ic">✉</div>
-      <div>
-        <h3>Subscribe for $20 off your first tech order</h3>
-        <p>Receive exclusive hardware drops, early access flash deals &amp; firmware digests.</p>
-      </div>
-      <form id="subscribe">
-        <input type="email" required placeholder="Enter your business or personal email" aria-label="Email">
-        <button>Claim $20 Off</button>
-      </form>
-    </div>
-  </div>
 
   <!-- ============ Footer ============ -->
   <footer>
@@ -159,7 +144,7 @@
         </div>
         <div>
           <h4>PAYMENT &amp; TRUST</h4>
-          <div class="ssl">⛉ 256-Bit SSL Encrypted</div>
+          <div class="ssl">256-Bit SSL Encrypted</div>
           <p class="note">Verified security standards meeting Tier-1 PCI DSS compliance across all transactions.</p>
           <div class="guarantee">Voltix Hardware Guarantee</div>
         </div>
@@ -173,7 +158,7 @@
       </div>
 
       <div class="legal">
-        <span>© 2025 Voltix Technologies Inc. All high-performance rights reserved.</span>
+        <span>© 2026 Voltix Technologies Inc. All high-performance rights reserved.</span>
         <div>
           <span>Privacy Policy</span>
           <span>Terms of Service</span>
@@ -197,6 +182,19 @@
       </div>
       <div class="compare-table-wrap" id="compare-table"></div>
     </div>
+  </div>
+
+  <div class="order-confirmation" id="order-confirmation" hidden>
+    <section class="order-confirmation-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="order-confirmation-title" aria-describedby="order-confirmation-description">
+      <button class="order-confirmation-close" id="close-order-confirmation" type="button"
+        aria-label="Close order confirmation">×</button>
+      <span class="order-confirmation-label">ORDER CONFIRMED</span>
+      <h2 id="order-confirmation-title">Thank you for your order!</h2>
+      <p id="order-confirmation-description">You ordered:</p>
+      <ul id="order-confirmation-items"></ul>
+      <button class="order-confirmation-done" id="order-confirmation-done" type="button">Continue shopping</button>
+    </section>
   </div>
 
   <div class="toast" id="toast" role="status"></div>

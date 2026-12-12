@@ -76,17 +76,17 @@
           <button class="product-action${state.comparison.has(product.id) ? ' selected' : ''}" data-action="compare" data-id="${product.id}" type="button" aria-label="${state.comparison.has(product.id) ? 'Remove from comparison' : 'Add to comparison'}" aria-pressed="${state.comparison.has(product.id)}">⚖</button>
           <button class="product-action${state.favorites.has(product.id) ? ' selected favorite' : ''}" data-action="favorite" data-id="${product.id}" type="button" aria-label="${state.favorites.has(product.id) ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${state.favorites.has(product.id)}">♡</button>
         </div>
-        <a class="product-image" href="../index.html" aria-label="View ${product.name}">
+        <a class="product-image" href="${S.getProductUrl(product.id)}" aria-label="View ${product.name}">
           <img src="${S.resolveImage(product.image)}" alt="${product.name}" loading="lazy">
         </a>
         <span class="product-sku">SKU: ${product.sku}</span>
         <p class="product-brand">${product.brandLabel}</p>
-        <h2><a href="../index.html">${product.name}</a></h2>
-        <div class="product-rating"><span class="star">★</span> ${product.rating} <small>(${product.reviews} reviews)</small></div>
-        <p class="product-stock${product.stock ? '' : ' preorder'}"><span>●</span> ${product.tag}</p>
+        <h2><a href="${S.getProductUrl(product.id)}">${product.name}</a></h2>
+        <div class="product-rating"><span class="star">★</span> ${product.rating}</div>
+        <p class="product-stock${product.stock ? '' : ' preorder'}">${product.tag}</p>
         <div class="product-price"><b>${money(product.price)}</b><del>${money(product.oldPrice)}</del><span>-${money(product.oldPrice - product.price)}</span></div>
         <p class="product-monthly">or ${money(Math.round(product.price / 20))}/mo for 20 mos</p>
-        <button class="product-add" data-action="cart" data-id="${product.id}" type="button">♧ Add to Cart</button>
+        <button class="product-add" data-action="cart" data-id="${product.id}" type="button">Add to Cart</button>
       </article>`).join('');
     $('#empty-state').hidden = result.length > 0;
     $('#show-more').hidden = result.length <= state.visibleCount;
@@ -128,7 +128,7 @@
         <tr><th>Brand</th>${selected.map((product) => `<td>${product.brandLabel}</td>`).join('')}</tr>
         <tr><th>Graphics</th>${selected.map((product) => `<td>${product.gpu}</td>`).join('')}</tr>
         <tr><th>Processor</th>${selected.map((product) => `<td>${product.cpu}</td>`).join('')}</tr>
-        <tr><th>Rating</th>${selected.map((product) => `<td>★ ${product.rating} (${product.reviews} reviews)</td>`).join('')}</tr>
+        <tr><th>Rating</th>${selected.map((product) => `<td>★ ${product.rating}</td>`).join('')}</tr>
       </tbody></table>`;
     $('#compare-modal').hidden = false;
     $('#close-compare').focus();

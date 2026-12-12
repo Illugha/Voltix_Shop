@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Voltix – Shopping Cart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/styles.css">
+  <link rel="stylesheet" href="../styles/cart.css">
+
+  <script src="../js/cart-data.js" defer></script>
+  <script src="../js/cart.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ Header ============ -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="../index.html">VOLTIX</a>
+      <a class="cat" href="../pages/catalog.html" data-demo="Catalog menu is not built yet">CATALOG</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="cart-layout">
+      <div>
+        <!-- Cart header -->
+        <section class="card cart-head">
+          <h1>Shopping Cart</h1>
+          <span class="count-pill" id="item-count"></span>
+          <label class="sel"><input type="checkbox" class="chk" id="sel-all"><span id="sel-label"></span></label>
+          <button class="rm-sel" id="rm-sel">🗑︎ Remove selected</button>
+          <span class="grp">SKU Group: #US-EAST-09</span>
+        </section>
+
+        <!-- Items (rendered from js/cart-data.js) -->
+        <div id="items"></div>
+
+        <!-- Frequently bought together -->
+        <section class="card cmp">
+          <div class="cmp-head">
+            <div><small>RECOMMENDED COMPLEMENTS</small><h2>Frequently Bought Together with Your Rig</h2></div>
+            <div class="cmp-arrows"><button id="cmp-prev" aria-label="Previous">‹</button><button id="cmp-next" aria-label="Next">›</button></div>
+          </div>
+          <div class="cmp-track" id="cmp"></div>
+        </section>
+      </div>
+
+      <!-- Order summary -->
+      <aside class="side">
+        <div class="card os">
+          <div class="os-head"><h2>Order Summary</h2><span id="os-count"></span></div>
+          <div class="row"><span>Cart Subtotal</span><b id="subtotal"></b></div>
+          <div class="row"><span>Hardware Protection Plan ⓘ</span><b class="cy" id="plans"></b></div>
+          <div class="row"><span>Estimated Shipping <span class="air">AIR EXPRESS</span></span><b id="shipping"></b></div>
+          <div class="row"><span>Estimated Dispatch</span><b>Tomorrow</b></div>
+          <div class="voucher" id="voucher"><span><span id="voucher-code"></span></span><span id="voucher-amt"></span></div>
+          <div class="row"><span>Estimated Sales Tax (NY - 6.25%)</span><b id="tax"></b></div>
+
+          <div class="promo-label">PROMOTIONAL CODE</div>
+          <div class="promo">
+            <div class="promo-in"><input id="promo" aria-label="Promo code" placeholder="Enter code"><i id="promo-ok">✓</i></div>
+            <button id="promo-btn">Apply</button>
+          </div>
+
+          <div class="total"><div><b>Total Amount</b><small>All applicable duties &amp; taxes included</small></div><strong id="total-amt"></strong></div>
+
+          <a class="checkout" id="checkout">Place Order</a>
+          <a class="cont" href="../index.html">← Continue Shopping Hardware</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <h4>CUSTOMER SERVICE</h4>
+          <ul>
+            <li>Help Center &amp; FAQ</li>
+            <li>Track Order Status</li>
+            <li>Hassle-Free Returns</li>
+            <li>Extended Warranty Info</li>
+            <li>Global Shipping Policy</li>
+          </ul>
+        </div>
+        <div>
+          <h4>ABOUT VOLTIX</h4>
+          <ul>
+            <li>About Our Engineering</li>
+            <li>Careers &amp; Open Roles</li>
+            <li>Press &amp; Media Kit</li>
+            <li>Eco Sustainability Goals</li>
+            <li>Affiliate Creator Program</li>
+          </ul>
+        </div>
+        <div>
+          <h4>TECH CATEGORIES</h4>
+          <ul>
+            <li>Custom Laptops &amp; Desktops</li>
+            <li>PC Hardware &amp; GPUs</li>
+            <li>Next-Gen Smartphones</li>
+            <li>VR &amp; Gaming Consoles</li>
+            <li>Apple Authorized Store</li>
+            <li>Smart Living &amp; IoT</li>
+          </ul>
+        </div>
+        <div>
+          <h4>PAYMENT &amp; TRUST</h4>
+          <div class="ssl">256-Bit SSL Encrypted</div>
+          <p class="note">Verified security standards meeting Tier-1 PCI DSS compliance across all transactions.</p>
+          <div class="guarantee">Voltix Hardware Guarantee</div>
+        </div>
+        <div>
+          <h4>ACCEPTED PAYMENTS</h4>
+          <div class="pay">
+            <span>VISA</span><span>MASTERCARD</span><span>PAYPAL</span>
+            <span>APPLE PAY</span><span>GOOGLE PAY</span><span>CRYPTO BTC/ETH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal">
+        <span>© 2026 Voltix Technologies Inc. All high-performance rights reserved.</span>
+        <div>
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+          <span>Security Disclosures</span>
+          <span>CA Privacy Notice</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
