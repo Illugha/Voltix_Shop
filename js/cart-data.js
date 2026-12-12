@@ -11,16 +11,16 @@ window.VOLTIX_CART = {
     { id: 'rog', sku: '#VX-88912', seller: true, tags: [['Tier 1 Flagship', 'cy']],
       title: 'ASUS ROG Strix SCAR 16 Gaming Laptop',
       desc: '16” QHD+ 240Hz Nebula HDR • Intel Core i9-14900HX • 32GB DDR5 • 2TB PCIe 4.0 NVMe • NVIDIA GeForce RTX 4080 (175W)',
-      price: 2399, old: 2899, off: 17, qty: 1, img: 'images/hero.jpg', g: ['#1b2a3e', '#0d1520'],
+      price: 2399, old: 2899, off: 17, qty: 1, img: '../images/hero.jpg', g: ['#1b2a3e', '#0d1520'],
       addon: { title: '+2 Years Voltix Care Accidental Protection Plan', desc: 'Drops, spills & lightning surge replacement.', price: 189, on: true } },
     { id: 'mouse', sku: '#VX-51004', status: 'In Stock • Ready to Ship', tags: [],
       title: 'Logitech G Pro X Superlight 2 Wireless Gaming Mouse (Matte Black)',
       desc: 'HERO 2 Sensor 32K DPI • LIGHTSPEED 4000Hz Polling Rate • Hybrid Optical-Mechanical Switches • 60g Ultralight',
-      price: 159, note: 'MSRP Standard', qty: 1, g: ['#262b33', '#10141b'] },
+      price: 159, note: 'MSRP Standard', qty: 1, img: '../images/thumb-mouse.jpg', g: ['#262b33', '#10141b'] },
     { id: 'ssd', sku: '#VX-33019', status: 'In Stock (14 units left)', tags: [['PS5 & PC Compatible', 'gy']],
       title: 'Samsung 990 PRO 2TB PCIe 4.0 NVMe SSD with Heatsink',
       desc: 'Up to 7,450 MB/s Read • 6,900 MB/s Write • Integrated Aluminum Thermal Shield • V-NAND TLC',
-      price: 179, old: 219, off: 18, qty: 2, g: ['#1a3550', '#0d131c'] }
+      price: 179, old: 219, off: 18, qty: 2, img: '../images/image3-home-recs.jpg', g: ['#1a3550', '#0d131c'] }
   ],
 
   // Frequently bought together. Added to the cart with the "+ Add" button.
