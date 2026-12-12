@@ -612,3 +612,87 @@
 .tile.has-image::before {
   display: none;
 }
+
+/* ===== Order confirmation ===== */
+.order-confirmation {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #000a;
+}
+
+.order-confirmation[hidden] {
+  display: none;
+}
+
+.order-confirmation-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 20px 60px #000a;
+}
+
+.order-confirmation-label {
+  color: var(--gr);
+  font: 500 11px "JetBrains Mono", monospace;
+  letter-spacing: 0.8px;
+}
+
+.order-confirmation-dialog h2 {
+  margin: 10px 0;
+  font-size: 28px;
+}
+
+.order-confirmation-dialog p {
+  margin: 0;
+  color: var(--mut);
+}
+
+.order-confirmation-dialog ul {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 24px;
+  padding-left: 20px;
+}
+
+.order-confirmation-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 20px;
+}
+
+.order-confirmation-done {
+  display: block;
+  margin-left: auto;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--cy);
+  color: #03232c;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .order-confirmation-dialog {
+    padding: 28px 20px;
+  }
+
+  .order-confirmation-dialog h2 {
+    font-size: 23px;
+  }
+}

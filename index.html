@@ -184,6 +184,19 @@
     </div>
   </div>
 
+  <div class="order-confirmation" id="order-confirmation" hidden>
+    <section class="order-confirmation-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="order-confirmation-title" aria-describedby="order-confirmation-description">
+      <button class="order-confirmation-close" id="close-order-confirmation" type="button"
+        aria-label="Close order confirmation">×</button>
+      <span class="order-confirmation-label">ORDER CONFIRMED</span>
+      <h2 id="order-confirmation-title">Thank you for your order!</h2>
+      <p id="order-confirmation-description">You ordered:</p>
+      <ul id="order-confirmation-items"></ul>
+      <button class="order-confirmation-done" id="order-confirmation-done" type="button">Continue shopping</button>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
 </body>
 

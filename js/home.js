@@ -19,6 +19,22 @@
     el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
+  function showOrderConfirmation() {
+    const storedOrder = sessionStorage.getItem('voltix-order-confirmation');
+    if (!storedOrder) return;
+
+    sessionStorage.removeItem('voltix-order-confirmation');
+    const items = JSON.parse(storedOrder);
+    const list = $('#order-confirmation-items');
+    items.forEach(({ title, qty }) => {
+      const item = document.createElement('li');
+      item.textContent = `${title} × ${qty}`;
+      list.append(item);
+    });
+
+    $('#order-confirmation').hidden = false;
+    $('#close-order-confirmation').focus();
+  }
   function renderHeader() {
     $('#total').textContent = money(S.getCartTotal());
     $('#cart-count').textContent = S.getCartCount();
@@ -248,7 +264,20 @@
 
   function initMisc() {
     $$('[data-demo]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); toast(el.dataset.demo); }));
-    $('#subscribe').onsubmit = (e) => { e.preventDefault(); toast('Check your inbox for the $20 code'); e.target.reset(); };
+    const subscribe = $('#subscribe');
+    if (subscribe) {
+      subscribe.onsubmit = (e) => { e.preventDefault(); toast('Check your inbox for the $20 code'); e.target.reset(); };
+    }
+    const orderConfirmation = $('#order-confirmation');
+    const closeOrderConfirmation = () => { orderConfirmation.hidden = true; };
+    $('#close-order-confirmation').addEventListener('click', closeOrderConfirmation);
+    $('#order-confirmation-done').addEventListener('click', closeOrderConfirmation);
+    orderConfirmation.addEventListener('click', (e) => {
+      if (e.target === orderConfirmation) closeOrderConfirmation();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderConfirmation.hidden) closeOrderConfirmation();
+    });
   }
 
   window.addEventListener('storage', (event) => {
@@ -263,6 +292,7 @@
   initRecs();
   initCompare();
   initMisc();
+  showOrderConfirmation();
   syncCompareUI();
   renderHeader();
 })();

@@ -610,23 +610,8 @@
   font: 700 15px "Space Grotesk", sans-serif;
   letter-spacing: 0.5px;
   text-align: center;
+  cursor: pointer;
   box-shadow: 0 0 28px #3fd4f455;
-}
-
-.pay2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.pay2 button {
-  padding: 11px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel2);
-  color: #c3ccd8;
-  font: 12px "JetBrains Mono", monospace;
 }
 
 .cont {

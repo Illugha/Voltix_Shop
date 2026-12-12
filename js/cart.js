@@ -182,9 +182,20 @@
 
   /* ---------- Misc ---------- */
   function initMisc() {
-    $('#checkout').onclick = () => toast(state.items.length ? 'Checkout is a demo here' : 'Your cart is empty');
+    $('#checkout').onclick = () => {
+      const orderedItems = totals().sel;
+      if (!orderedItems.length) return toast('Select at least one item to place your order');
+
+      sessionStorage.setItem('voltix-order-confirmation', JSON.stringify(
+        orderedItems.map(({ title, qty }) => ({ title, qty }))
+      ));
+      window.location.assign('../index.html');
+    };
     $$('[data-demo]').forEach((el) => (el.onclick = () => toast(el.dataset.demo)));
-    $('#subscribe').onsubmit = (e) => { e.preventDefault(); toast('Check your inbox for the $20 code'); e.target.reset(); };
+    const subscribe = $('#subscribe');
+    if (subscribe) {
+      subscribe.onsubmit = (e) => { e.preventDefault(); toast('Check your inbox for the $20 code'); e.target.reset(); };
+    }
   }
 
   initItems(); initPromo(); initComplements(); initMisc();
